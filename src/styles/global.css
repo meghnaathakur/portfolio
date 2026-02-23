@@ -1,0 +1,230 @@
+/* =============================================
+   MEGHNA THAKUR — PORTFOLIO DESIGN SYSTEM
+   Theme: Deep Ocean + Teal Mint
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Background — deep ocean navy */
+    --bg: #0b1121;
+    --bg-alt: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.5);
+    --bg-card-hover: rgba(30, 41, 59, 0.75);
+    --bg-elevated: #1e293b;
+
+    /* Borders */
+    --border: rgba(148, 163, 184, 0.1);
+    --border-hover: rgba(94, 234, 212, 0.25);
+
+    /* Text */
+    --text: #e2e8f0;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+
+    /* Accent: Teal Mint */
+    --teal: #2dd4bf;
+    --teal-light: #5eead4;
+    --teal-dim: rgba(45, 212, 191, 0.08);
+    --teal-glow: rgba(45, 212, 191, 0.15);
+
+    /* Secondary: Soft Sky */
+    --sky: #7dd3fc;
+
+    /* Fonts */
+    --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+
+    /* Misc */
+    --max-w: 1080px;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --radius: 14px;
+}
+
+/* ===== RESET ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.app {
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ===== LAYOUT ===== */
+.wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+/* ===== SECTION HEADER ===== */
+.sh {
+    margin-bottom: 56px;
+}
+
+.sh__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.sh__title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.sh__sub {
+    font-size: 1rem;
+    color: var(--text-2);
+    max-width: 520px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.4s var(--ease);
+}
+
+.card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 32px rgba(45, 212, 191, 0.06);
+}
+
+/* ===== TAG ===== */
+.tag {
+    display: inline-block;
+    padding: 5px 13px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--teal-light);
+    background: var(--teal-dim);
+    border: 1px solid rgba(45, 212, 191, 0.12);
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    transition: all 0.25s var(--ease);
+}
+
+.tag:hover {
+    background: var(--teal-glow);
+    border-color: rgba(45, 212, 191, 0.3);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s var(--ease);
+    font-family: var(--font-body);
+}
+
+.btn--solid {
+    background: linear-gradient(135deg, var(--teal), #14b8a6);
+    color: var(--bg);
+    box-shadow: 0 4px 20px rgba(45, 212, 191, 0.2);
+}
+
+.btn--solid:hover {
+    box-shadow: 0 8px 32px rgba(45, 212, 191, 0.35);
+    transform: translateY(-2px);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn--ghost:hover {
+    border-color: var(--border-hover);
+    background: var(--teal-dim);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(45, 212, 191, 0.25);
+    border-radius: 4px;
+}
+
+::selection {
+    background: var(--teal-dim);
+    color: var(--teal-light);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .section {
+        padding: 72px 0;
+    }
+
+    .sh {
+        margin-bottom: 40px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wrap {
+        padding: 0 16px;
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+}

@@ -1,0 +1,48 @@
+.about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.about__bio p {
+    font-size: 1.05rem;
+    color: var(--text-2);
+    line-height: 1.85;
+}
+
+.about__edu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.about__edu-period {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.about__edu-degree {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.about__edu-school {
+    font-size: 0.9rem;
+    color: var(--text-2);
+}
+
+@media (max-width: 768px) {
+    .about__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}

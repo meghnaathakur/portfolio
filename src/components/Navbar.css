@@ -1,0 +1,121 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: all 0.35s var(--ease);
+}
+
+.nav--solid {
+    background: rgba(11, 17, 33, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.nav__wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav__logo {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    background: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: -0.02em;
+}
+
+.nav__links {
+    display: flex;
+    list-style: none;
+    gap: 2px;
+}
+
+.nav__link {
+    background: none;
+    border: none;
+    color: var(--text-2);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+}
+
+.nav__link:hover {
+    color: var(--text);
+    background: rgba(148, 163, 184, 0.08);
+}
+
+.nav__link--on {
+    color: var(--teal);
+    background: var(--teal-dim);
+}
+
+.nav__burger {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 1.2rem;
+    padding: 7px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.nav__drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 90px 24px 24px;
+    gap: 6px;
+    z-index: 99;
+}
+
+.nav__drawer-link {
+    background: none;
+    border: none;
+    color: var(--text-2);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 14px 16px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav__drawer-link:hover {
+    color: var(--text);
+    background: rgba(148, 163, 184, 0.08);
+}
+
+@media (max-width: 768px) {
+    .nav__links {
+        display: none;
+    }
+
+    .nav__burger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 101;
+    }
+}

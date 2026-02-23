@@ -1,0 +1,29 @@
+.cert__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.cert__item {
+    padding: 24px !important;
+}
+
+.cert__name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.cert__org {
+    font-size: 0.85rem;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.cert__date {
+    font-size: 0.75rem;
+    color: var(--text-3);
+}

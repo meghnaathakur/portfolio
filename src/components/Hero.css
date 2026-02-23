@@ -1,0 +1,162 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+}
+
+/* Animated gradient background */
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 30%, rgba(45, 212, 191, 0.07), transparent),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(125, 211, 252, 0.05), transparent);
+    animation: heroBg 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroBg {
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* Floating orbs */
+.hero__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero__orb--1 {
+    width: 350px;
+    height: 350px;
+    top: 15%;
+    right: 10%;
+    background: rgba(45, 212, 191, 0.08);
+    animation: float1 10s ease-in-out infinite;
+}
+
+.hero__orb--2 {
+    width: 280px;
+    height: 280px;
+    bottom: 20%;
+    left: 5%;
+    background: rgba(125, 211, 252, 0.06);
+    animation: float2 13s ease-in-out infinite;
+}
+
+@keyframes float1 {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-20px, 25px);
+    }
+}
+
+@keyframes float2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(15px, -20px);
+    }
+}
+
+.hero__wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.hero__content {
+    max-width: 640px;
+}
+
+.hero__hi {
+    font-size: 1rem;
+    color: var(--text-2);
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.hero__name {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    color: var(--text);
+}
+
+.hero__role {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    font-weight: 400;
+    color: var(--teal);
+    margin-bottom: 28px;
+    min-height: 38px;
+}
+
+.hero__caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--teal);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.hero__desc {
+    font-size: 1.15rem;
+    color: var(--text-2);
+    max-width: 500px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.hero__cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+    .hero__cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
